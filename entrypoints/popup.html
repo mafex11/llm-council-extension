@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Council</title>
+  <link rel="stylesheet" href="/popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LLM Council</h1>
+      <div class="progress-stepper">
+        <div class="step" data-step="1">
+          <span class="step-number">1</span>
+          <span class="step-label">Generation</span>
+        </div>
+        <div class="step" data-step="2">
+          <span class="step-number">2</span>
+          <span class="step-label">Review</span>
+        </div>
+        <div class="step" data-step="3">
+          <span class="step-number">3</span>
+          <span class="step-label">Synthesis</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="input-section">
+        <textarea 
+          id="queryInput" 
+          placeholder="Enter your question here..."
+          rows="4"
+        ></textarea>
+        <button id="startButton" class="primary-button">Start Council</button>
+        <div id="errorMessage" class="error-message"></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-button active" data-tab="council">Council View</button>
+        <button class="tab-button" data-tab="individual">Individual</button>
+        <button class="tab-button" data-tab="history">History</button>
+      </div>
+
+      <div class="tab-content">
+        <div id="councilTab" class="tab-pane active">
+          <div id="councilContent" class="content-area">
+            <p class="placeholder">Final executive answer will appear here...</p>
+          </div>
+        </div>
+
+        <div id="individualTab" class="tab-pane">
+          <div class="individual-responses">
+            <div class="response-item">
+              <h3>ChatGPT</h3>
+              <div id="chatgptResponse" class="response-content">-</div>
+            </div>
+            <div class="response-item">
+              <h3>Perplexity</h3>
+              <div id="perplexityResponse" class="response-content">-</div>
+            </div>
+            <div class="response-item">
+              <h3>Gemini</h3>
+              <div id="geminiResponse" class="response-content">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="historyTab" class="tab-pane">
+          <div id="historyContent" class="content-area">
+            <p class="placeholder">Loading history...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/popup/popup.ts"></script>
+</body>
+</html>
+
